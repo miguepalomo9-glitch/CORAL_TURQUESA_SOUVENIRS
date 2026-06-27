@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coral Turquesa Souvenirs | Mayoreo del Caribe</title>
+  <meta name="description" content="Tu mayorista de souvenirs del Caribe. Más de 200 artículos únicos, personalización de mercancía y envíos a toda la República Mexicana.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --turquesa: #0BA5A5;
+      --turquesa-dark: #078585;
+      --turquesa-light: #E0F7F7;
+      --coral: #FF6B47;
+      --coral-dark: #E8512F;
+      --arena: #FDF6E8;
+      --navy: #1A3A4A;
+      --text: #1F3040;
+      --text-muted: #6B7C8D;
+      --white: #FFFFFF;
+      --border: #E2EEF0;
+      --shadow-sm: 0 2px 8px rgba(11,165,165,0.1);
+      --shadow: 0 4px 20px rgba(11,165,165,0.15);
+      --shadow-lg: 0 12px 40px rgba(26,58,74,0.15);
+      --radius: 14px;
+      --radius-lg: 24px;
+      --t: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background: var(--white);
+    }
+
+    /* ── UTILITIES ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--arena); }
+    .section-navy { background: var(--navy); color: var(--white); }
+
+    .section-header { text-align: center; margin-bottom: 56px; }
+
+    .tag {
+      display: inline-block;
+      background: var(--turquesa-light);
+      color: var(--turquesa-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+    .tag.coral { background: #FFF0EB; color: var(--coral-dark); }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    h2 { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--navy); margin-bottom: 16px; }
+    .section-navy h2 { color: var(--white); }
+
+    p.lead { font-size: 1.05rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+    .section-navy p.lead { color: rgba(255,255,255,0.65); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all var(--t);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--coral);
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(255,107,71,0.35);
+    }
+    .btn-primary:hover { background: var(--coral-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,71,0.45); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
+    .btn-outline {
+      background: transparent;
+      color: var(--turquesa);
+      border: 2px solid var(--turquesa);
+    }
+    .btn-outline:hover { background: var(--turquesa); color: var(--white); }
+    .btn-wa {
+      background: #25D366;
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(37,211,102,0.35);
+      font-size: 1rem;
+      padding: 15px 30px;
+    }
+    .btn-wa:hover { background: #1DB954; transform: translateY(-2px); }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(26,58,74,0.97);
+      backdrop-filter: blur(16px);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--turquesa), var(--coral));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .nav-brand-name {
+      color: var(--white);
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700;
+      display: block;
+    }
+    .nav-brand-sub {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.62rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: block;
+    }
+    .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.72);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 7px 11px;
+      border-radius: 7px;
+      transition: all var(--t);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); background: rgba(255,255,255,0.1); }
+    .nav-links .cta-link a { background: var(--coral); color: var(--white); padding: 7px 14px; border-radius: 20px; }
+    .nav-links .cta-link a:hover { background: var(--coral-dark); }
+
+    .nav-toggle {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all var(--t); }
+
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: var(--navy);
+      padding: 16px 5%;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      z-index: 999;
+    }
+    .nav-mobile.open { display: block; }
+    .nav-mobile a {
+      display: block;
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-mobile a:last-child { border-bottom: none; }
+    .nav-mobile a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    #inicio {
+      background: linear-gradient(150deg, #0D7377 0%, #1A3A4A 55%, #14213D 100%);
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-dots {
+      position: absolute; inset: 0;
+      opacity: 0.05;
+      background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(11,165,165,0.25) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto;
+      padding: 80px 5%;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.88);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-badge::before { content: ''; display: block; width: 6px; height: 6px; background: var(--coral); border-radius: 50%; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4rem); color: var(--white); margin-bottom: 20px; }
+    h1 span { color: #4ECFCF; }
+    .hero-sub { font-size: 1.1rem; color: rgba(255,255,255,0.72); max-width: 560px; margin-bottom: 36px; line-height: 1.75; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 64px; }
+    .hero-stats { display: flex; gap: 40px; flex-wrap: wrap; }
+    .stat { display: flex; flex-direction: column; }
+    .stat-n { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--white); line-height: 1; }
+    .stat-l { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+    .stat-div { width: 1px; background: rgba(255,255,255,0.18); align-self: stretch; }
+    .hero-wave { position: absolute; bottom: -1px; left: 0; width: 100%; line-height: 0; }
+    .hero-wave svg { width: 100%; height: 70px; }
+
+    /* ── VALUE PROPS ── */
+    .value-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+    .value-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform var(--t), box-shadow var(--t);
+    }
+    .value-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .value-icon {
+      width: 54px; height: 54px;
+      background: var(--turquesa-light);
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      margin-bottom: 18px;
+    }
+    .value-card h3 { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 9px; }
+    .value-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── CATALOG ── */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .cat-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: transform var(--t), box-shadow var(--t);
+      cursor: pointer;
+    }
+    .cat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .cat-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      position: relative;
+      /* ↓ Reemplaza el fondo con la foto real del producto */
+      background-size: cover;
+      background-position: center;
+    }
+    .c1 { background: linear-gradient(135deg, #0BA5A5, #0D7377); }
+    .c2 { background: linear-gradient(135deg, #FF6B47, #C84B2F); }
+    .c3 { background: linear-gradient(135deg, #F6D365, #FDA085); }
+    .c4 { background: linear-gradient(135deg, #A8EDEA, #7AC8C8); }
+    .c5 { background: linear-gradient(135deg, #667EEA, #764BA2); }
+    .c6 { background: linear-gradient(135deg, #2DD4BF, #0D7377); }
+    .c7 { background: linear-gradient(135deg, #FFA17F, #FF6B47); }
+    .c8 { background: linear-gradient(135deg, #89F7FE, #2DB4C8); }
+    .cat-badge {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(0,0,0,0.5);
+      color: var(--white);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+    /* Para agregar fotos: reemplaza el emoji por <img src="tu-foto.jpg" style="width:100%;height:100%;object-fit:cover;"> */
+    .cat-info { padding: 14px 16px; }
+    .cat-info h4 { font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    .cat-info p { font-size: 0.78rem; color: var(--text-muted); }
+    .catalog-cta {
+      text-align: center;
+      background: var(--turquesa-light);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px;
+    }
+    .catalog-cta h3 { font-size: 1.3rem; color: var(--navy); margin-bottom: 10px; }
+    .catalog-cta p { color: var(--text-muted); margin-bottom: 22px; font-size: 0.95rem; }
+
+    /* ── STEPS ── */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+    .step { text-align: center; padding: 30px 18px; }
+    .step-n {
+      width: 50px; height: 50px;
+      background: var(--coral);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      margin: 0 auto 18px;
+      box-shadow: 0 4px 16px rgba(255,107,71,0.3);
+    }
+    .step h4 { font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 9px; }
+    .step p { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.65; }
+
+    /* ── PERSONALIZACIÓN ── */
+    .custom-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .custom-text h2 { margin-bottom: 14px; }
+    .custom-text > p { color: var(--text-muted); margin-bottom: 24px; line-height: 1.75; }
+    .custom-features { display: flex; flex-direction: column; gap: 14px; margin-bottom: 30px; }
+    .cf { display: flex; align-items: flex-start; gap: 13px; }
+    .cf-icon {
+      width: 38px; height: 38px;
+      background: var(--turquesa-light);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .cf h4 { font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+    .cf p { font-size: 0.82rem; color: var(--text-muted); }
+    .custom-visual {
+      background: linear-gradient(135deg, var(--turquesa-light) 0%, #C8F0F0 100%);
+      border-radius: var(--radius-lg);
+      aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      /* ↓ Aquí irá la foto de ejemplo de personalización */
+    }
+    .custom-visual-inner { text-align: center; padding: 40px; }
+    .custom-visual-inner span { font-size: 80px; display: block; margin-bottom: 12px; }
+    .custom-visual-inner p { font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+
+    /* ── NOSOTROS ── */
+    .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-visual {
+      background: linear-gradient(150deg, #1A3A4A, #0D7377);
+      border-radius: var(--radius-lg);
+      aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .about-visual::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(11,165,165,0.3) 0%, transparent 60%);
+    }
+    .ig-badge {
+      position: relative; z-index: 2;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 22px 30px;
+      text-align: center;
+    }
+    .ig-badge-icon { font-size: 38px; display: block; margin-bottom: 10px; }
+    .ig-handle { color: var(--white); font-size: 1.1rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+    .ig-sub { color: rgba(255,255,255,0.55); font-size: 0.78rem; margin-top: 4px; }
+    .about-text h2 { margin-bottom: 14px; }
+    .about-text p { color: var(--text-muted); line-height: 1.8; margin-bottom: 16px; }
+    .about-values { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 24px; }
+    .av {
+      text-align: center; padding: 18px 10px;
+      background: var(--turquesa-light); border-radius: var(--radius);
+    }
+    .av span { font-size: 26px; display: block; margin-bottom: 6px; }
+    .av h4 { font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 700; color: var(--navy); }
+
+    /* ── FAQ ── */
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-q {
+      width: 100%; text-align: left; background: none; border: none;
+      padding: 18px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif; font-size: 0.92rem; font-weight: 600; color: var(--navy);
+      transition: background var(--t);
+    }
+    .faq-q:hover { background: var(--turquesa-light); }
+    .faq-ic {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--turquesa-light); color: var(--turquesa-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 700; flex-shrink: 0;
+      transition: transform var(--t), background var(--t), color var(--t);
+    }
+    .faq-item.open .faq-ic { transform: rotate(45deg); background: var(--turquesa); color: var(--white); }
+    .faq-a {
+      display: none;
+      padding: 0 22px 18px;
+      font-size: 0.875rem; color: var(--text-muted); line-height: 1.7;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── CONTACTO ── */
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .contact-info h3 { font-size: 1.4rem; color: var(--white); margin-bottom: 14px; }
+    .contact-info > p { color: rgba(255,255,255,0.65); margin-bottom: 28px; line-height: 1.7; }
+    .channels { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+    .channel {
+      display: flex; align-items: center; gap: 13px;
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      transition: color var(--t);
+    }
+    .channel:hover { color: var(--white); }
+    .ch-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .ch-wa { background: rgba(37,211,102,0.2); }
+    .ch-ig { background: rgba(225,48,108,0.2); }
+    .ch-em { background: rgba(11,165,165,0.2); }
+    .ch-label { font-size: 0.72rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; display: block; }
+    .ch-val { font-size: 0.92rem; font-weight: 600; display: block; }
+    .contact-form {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      backdrop-filter: blur(8px);
+    }
+    .contact-form h3 { font-size: 1.15rem; color: var(--white); margin-bottom: 22px; }
+    .fg { margin-bottom: 16px; }
+    .fg label {
+      display: block;
+      font-size: 0.78rem; font-weight: 700;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 7px;
+    }
+    .fg input, .fg textarea, .fg select {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      padding: 11px 15px;
+      color: var(--white);
+      font-family: 'Inter', sans-serif; font-size: 0.88rem;
+      outline: none;
+      transition: border-color var(--t), background var(--t);
+    }
+    .fg input::placeholder, .fg textarea::placeholder { color: rgba(255,255,255,0.28); }
+    .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--turquesa); background: rgba(11,165,165,0.1); }
+    .fg select option { background: var(--navy); color: var(--white); }
+    .fg textarea { resize: vertical; min-height: 95px; }
+    .form-submit { width: 100%; padding: 13px; font-size: 0.95rem; }
+
+    /* ── FOOTER ── */
+    footer { background: #0D1F2D; color: rgba(255,255,255,0.55); padding: 52px 0 22px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 44px; margin-bottom: 44px; }
+    .footer-brand h3 { font-size: 1.3rem; color: var(--white); margin-bottom: 10px; }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 290px; }
+    .ig-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.72); text-decoration: none;
+      font-size: 0.85rem; margin-top: 14px;
+      background: rgba(255,255,255,0.06); padding: 8px 13px; border-radius: 8px;
+      transition: background var(--t), color var(--t);
+    }
+    .ig-link:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+    .footer-col h4 {
+      font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 700;
+      color: var(--white); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col a { color: rgba(255,255,255,0.52); text-decoration: none; font-size: 0.85rem; transition: color var(--t); }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 22px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .footer-bottom p { font-size: 0.78rem; }
+
+    /* ── MODALES ── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 2000;
+      align-items: center; justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 38px;
+      max-width: 660px; width: 100%;
+      max-height: 85vh; overflow-y: auto;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--border); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; color: var(--text-muted);
+      transition: background var(--t);
+    }
+    .modal-close:hover { background: #ddd; color: var(--text); }
+    .modal h2 { font-size: 1.7rem; margin-bottom: 22px; color: var(--navy); }
+    .modal h3 { font-size: 1rem; color: var(--navy); margin: 22px 0 8px; }
+    .modal p { font-size: 0.87rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 10px; }
+
+    .legal-links { display: flex; flex-direction: column; gap: 12px; }
+    .legal-link-card {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 20px;
+      background: var(--arena); border-radius: var(--radius);
+      cursor: pointer; border: none; text-align: left; width: 100%;
+      transition: background var(--t);
+    }
+    .legal-link-card:hover { background: var(--turquesa-light); }
+    .legal-link-card span { font-size: 24px; }
+    .legal-link-card div h4 { font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+    .legal-link-card div p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0; }
+
+    /* ── WHATSAPP FAB ── */
+    .wa-fab {
+      position: fixed; bottom: 26px; right: 26px;
+      width: 58px; height: 58px;
+      background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      z-index: 500; text-decoration: none;
+      transition: transform var(--t), box-shadow var(--t);
+      animation: wa-pulse 3s ease infinite;
+    }
+    .wa-fab:hover { transform: scale(1.1); box-shadow: 0 8px 28px rgba(37,211,102,0.65); }
+    @keyframes wa-pulse {
+      0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+      50% { box-shadow: 0 4px 30px rgba(37,211,102,0.75); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .custom-layout, .about-layout, .contact-layout { grid-template-columns: 1fr; gap: 36px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 56px 0; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .hero-stats { gap: 22px; }
+      .stat-div { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { justify-content: center; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 2.1rem; }
+      .hero-btns { flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
+      .catalog-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .about-values { grid-template-columns: 1fr; }
+      .contact-form { padding: 22px; }
+      .modal { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAV ═══════════════ -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#inicio" class="nav-brand">
+        <div class="nav-logo">🐚</div>
+        <div>
+          <span class="nav-brand-name">Coral Turquesa</span>
+          <span class="nav-brand-sub">Souvenirs Mayoreo</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="#personalizacion">Personalización</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#faq">Preguntas Frecuentes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#" onclick="openModal('legal');return false;">Legal</a></li>
+        <li class="cta-link"><a href="https://wa.me/529981890854" target="_blank">Cotizar</a></li>
+      </ul>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav-mobile" id="navMobile">
+    <a href="#inicio"          onclick="closeNav()">Inicio</a>
+    <a href="catalogo.html"    onclick="closeNav()">Catálogo</a>
+    <a href="#personalizacion" onclick="closeNav()">Personalización</a>
+    <a href="#nosotros"        onclick="closeNav()">Nosotros</a>
+    <a href="#faq"             onclick="closeNav()">Preguntas Frecuentes</a>
+    <a href="#contacto"        onclick="closeNav()">Contacto</a>
+    <a href="#"                onclick="closeNav();openModal('legal');return false;">Legal</a>
+    <a href="https://wa.me/529981890854" target="_blank" style="color:#4ADE80;font-weight:700;margin-top:6px;">📱 Cotizar por WhatsApp</a>
+  </div>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section id="inicio">
+    <div class="hero-dots"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Mayoreo del Caribe Mexicano</div>
+      <h1>Souvenirs del Caribe<br>para <span>tu negocio</span></h1>
+      <p class="hero-sub">
+        Tu proveedor mayorista de confianza. Más de 200 artículos únicos del Caribe,
+        personalización con tu marca y envíos a toda la República Mexicana.
+      </p>
+      <div class="hero-btns">
+        <a href="catalogo.html" class="btn btn-primary">Ver Catálogo</a>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20hacer%20un%20pedido%20mayorista" target="_blank" class="btn btn-ghost">📱 Solicitar Cotización</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-n">+200</span><span class="stat-l">Artículos únicos</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-n">32</span><span class="stat-l">Estados con envío</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Caribe auténtico</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-n">✓</span><span class="stat-l">Facturación disponible</span></div>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1200 70" preserveAspectRatio="none" fill="white">
+        <path d="M0,35 C300,70 600,0 900,35 C1050,52 1150,28 1200,35 L1200,70 L0,70 Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ═══════════════ VALUE PROPS ═══════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="value-grid">
+        <div class="value-card fade-in">
+          <div class="value-icon">🏖️</div>
+          <h3>Artículos del Caribe</h3>
+          <p>Más de 200 artículos auténticos y únicos del Caribe Mexicano, seleccionados con criterio de calidad y alto atractivo turístico.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-icon">🏷️</div>
+          <h3>Precios de Mayoreo</h3>
+          <p>Precios competitivos para tiendas de souvenirs, hoteles, agencias de viaje, revendedores y cualquier negocio de retail.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-icon">✍️</div>
+          <h3>Personalización</h3>
+          <p>Personaliza la mercancía con tu logo, nombre o diseño. Ideal para hoteles, aerolíneas, agencias y marcas personales.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-icon">🚚</div>
+          <h3>Envíos Nacionales</h3>
+          <p>Enviamos a los 32 estados de la República con embalaje seguro y número de rastreo hasta la puerta de tu negocio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CATÁLOGO ═══════════════ -->
+  <section id="catalogo" class="section section-alt">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="tag">Catálogo</div>
+        <h2>Más de 200 artículos para tu negocio</h2>
+        <p class="lead">Fotos de producto próximamente. Mientras tanto, solicita el catálogo completo con precios por WhatsApp.</p>
+      </div>
+
+      <div class="catalog-grid">
+        <!-- Categoría 1 — reemplaza el emoji con <img> cuando tengas la foto -->
+        <div class="cat-card fade-in">
+          <div class="cat-img c1">🐚<span class="cat-badge">Fotos pronto</span></div>
+          <div class="cat-info"><h4>Accesorios de Playa</h4><p>Bolsas, abanicos, pulseras y más</p></div>
+        </div>
+        <div class="cat-card fade-in">
+          <div class="cat-img c2">💎<span class="cat-badge">Fotos pronto</span></div>
+          <div class="cat-info"><h4>Joyería y Bisutería</h4><p>Aretes, collares y brazaletes caribeños</p></div>
+        </div>
+        <div class="cat-card fade-in">
+          <div class="cat-img c3">🎨<span class="cat-badge">Fotos pronto</span></div>
+          <div class="cat-info"><h4>Artesanías del Caribe</h4><p>Piezas decorativas y artísticas únicas</p></div>
+        </div>
+        <div class="cat-card fade-in">
+          <div class="cat-img c4">👕<span class="cat-badge">Fotos pronto</span></div>
+          <div class="cat-info"><h4>Textiles y Ropa</h4><p>Playeras, pareos y sombreros de playa</p></div>
+        </div>
+        <div class="cat-card fade-in">
+          <div class="cat-img c5">🏡<span class="cat-badge">Fotos pronto</span></div>
+          <div class="cat-info"><h4>Artículos de Hogar</h4><p>Decoración temática caribeña</p></div>
+        </div>
+        <div class="cat-card fade-in">
+          <div class="cat-img c6">🗿<span class="cat-badge">Fotos pronto</span></div>
+          <div class="cat-info"><h4>Recuerdos Coleccionables</h4><p>Imanes, figuras y souvenirs icónicos</p></div>
+        </div>
+        <div class="cat-card fade-in">
+          <div class="cat-img c7">🎒<span class="cat-badge">Fotos pronto</span></div>
+          <div class="cat-info"><h4>Accesorios de Viaje</h4><p>Porta-documentos, etiquetas y más</p></div>
+        </div>
+        <div class="cat-card fade-in">
+          <div class="cat-img c8">🎁<span class="cat-badge">Fotos pronto</span></div>
+          <div class="cat-info"><h4>Sets y Kits de Regalo</h4><p>Paquetes listos para retail o corporativo</p></div>
+        </div>
+      </div>
+
+      <div class="catalog-cta fade-in">
+        <h3>¿Quieres ver el catálogo completo?</h3>
+        <p>Más de 200 artículos disponibles. Escríbenos y te lo enviamos con precios de mayoreo al instante.</p>
+        <a href="catalogo.html" class="btn btn-primary">Ver Catálogo Completo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CÓMO FUNCIONA ═══════════════ -->
+  <section class="section section-navy">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="tag coral">Proceso</div>
+        <h2>¿Cómo hacer tu primer pedido?</h2>
+        <p class="lead">Simple, rápido y sin complicaciones.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step fade-in">
+          <div class="step-n">1</div>
+          <h4>Elige tus artículos</h4>
+          <p>Revisa el catálogo y selecciona los productos para tu negocio. Te asesoramos si lo necesitas.</p>
+        </div>
+        <div class="step fade-in">
+          <div class="step-n">2</div>
+          <h4>Solicita cotización</h4>
+          <p>Escríbenos por WhatsApp con tu lista y cantidad. Te respondemos el mismo día con precios y disponibilidad.</p>
+        </div>
+        <div class="step fade-in">
+          <div class="step-n">3</div>
+          <h4>Confirma y paga</h4>
+          <p>Aceptas la cotización, realizas el pago y queda listo. Emitimos factura CFDI si la necesitas.</p>
+        </div>
+        <div class="step fade-in">
+          <div class="step-n">4</div>
+          <h4>Recibe en tu negocio</h4>
+          <p>Empacamos con cuidado y enviamos a toda la República. Te compartimos el número de rastreo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PERSONALIZACIÓN ═══════════════ -->
+  <section id="personalizacion" class="section">
+    <div class="container">
+      <div class="custom-layout">
+        <div class="custom-text fade-in">
+          <div class="tag">Personalización</div>
+          <h2>Mercancía con tu<br>identidad de marca</h2>
+          <p>Convierte nuestros artículos en herramientas de marketing para tu negocio. Logo, nombre, colores — tú decides.</p>
+          <div class="custom-features">
+            <div class="cf">
+              <div class="cf-icon">🏷️</div>
+              <div><h4>Logo y nombre de tu marca</h4><p>Bordado, impresión o grabado según el artículo.</p></div>
+            </div>
+            <div class="cf">
+              <div class="cf-icon">🎨</div>
+              <div><h4>Colores corporativos</h4><p>Adaptamos la colorimetría a tu manual de identidad.</p></div>
+            </div>
+            <div class="cf">
+              <div class="cf-icon">📦</div>
+              <div><h4>Empaque personalizado</h4><p>Packaging con tu branding para una presentación profesional.</p></div>
+            </div>
+            <div class="cf">
+              <div class="cf-icon">🏨</div>
+              <div><h4>Pedidos corporativos</h4><p>Ideal para hoteles, aerolíneas, agencias y eventos.</p></div>
+            </div>
+          </div>
+          <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20la%20personalizaci%C3%B3n%20de%20mercanc%C3%ADa" target="_blank" class="btn btn-primary">Quiero Personalizar</a>
+        </div>
+
+        <div class="custom-visual fade-in">
+          <div class="custom-visual-inner">
+            <!-- Aquí irán fotos de ejemplos de personalización -->
+            <span>🎨</span>
+            <p>Aquí irán ejemplos reales<br>de mercancía personalizada</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ NOSOTROS ═══════════════ -->
+  <section id="nosotros" class="section section-alt">
+    <div class="container">
+      <div class="about-layout">
+        <div class="about-visual fade-in">
+          <div class="ig-badge">
+            <span class="ig-badge-icon">📸</span>
+            <div class="ig-handle">@coralturquesa_souvenirs</div>
+            <div class="ig-sub">Síguenos en Instagram</div>
+          </div>
+        </div>
+
+        <div class="about-text fade-in">
+          <div class="tag">Nosotros</div>
+          <h2>Nacidos en el<br>Caribe Mexicano</h2>
+          <p>Somos <strong>Coral Turquesa Souvenirs</strong>, una empresa mayorista con raíces en el Caribe Mexicano. Nuestro conocimiento del mercado turístico y la selección cuidadosa de artículos nos convierten en el proveedor ideal para tu negocio.</p>
+          <p>Trabajamos con tiendas de souvenirs, hoteles, agencias de viaje y revendedores de toda la República. Nuestra misión: que tu negocio tenga los mejores artículos del Caribe al mejor precio de mayoreo.</p>
+          <div class="about-values">
+            <div class="av"><span>⭐</span><h4>Calidad</h4></div>
+            <div class="av"><span>🤝</span><h4>Compromiso</h4></div>
+            <div class="av"><span>🌊</span><h4>Autenticidad</h4></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FAQ ═══════════════ -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="tag">Preguntas Frecuentes</div>
+        <h2>Todo lo que necesitas saber</h2>
+        <p class="lead">Resolvemos las dudas más comunes antes de que las tengas.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item fade-in">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            ¿Cuál es el pedido mínimo para mayoreo?
+            <span class="faq-ic">+</span>
+          </button>
+          <div class="faq-a">Manejamos pedidos mínimos accesibles para todo tipo de negocio. Contáctanos por WhatsApp para conocer las condiciones específicas según el artículo que te interese.</div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            ¿Realizan envíos a toda la República Mexicana?
+            <span class="faq-ic">+</span>
+          </button>
+          <div class="faq-a">Sí, enviamos a los 32 estados. El costo y tiempo de entrega varía según destino y peso del pedido. Te cotizamos el flete junto con tu pedido.</div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            ¿Puedo personalizar los artículos con mi logo o marca?
+            <span class="faq-ic">+</span>
+          </button>
+          <div class="faq-a">Sí. Podemos incluir tu logo, nombre de marca, colores corporativos y empaque personalizado en la mayoría de nuestros artículos. Consulta disponibilidad según el artículo específico.</div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            ¿Cuánto tiempo tarda la producción y entrega?
+            <span class="faq-ic">+</span>
+          </button>
+          <div class="faq-a">Para artículos en existencia sin personalización, el envío se realiza en 1–3 días hábiles. Para pedidos con personalización, el tiempo de producción es de 7–15 días hábiles adicionales dependiendo de cantidad y complejidad.</div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            ¿Cómo hago mi primer pedido?
+            <span class="faq-ic">+</span>
+          </button>
+          <div class="faq-a">1) Revisa el catálogo y elige los artículos que te interesan. 2) Escríbenos por WhatsApp con tu lista y cantidad. 3) Recibes cotización con precios y disponibilidad. 4) Confirmas, pagas y te enviamos tu pedido con número de rastreo.</div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            ¿Emiten facturas?
+            <span class="faq-ic">+</span>
+          </button>
+          <div class="faq-a">Sí, emitimos CFDI para todos nuestros pedidos. Solo necesitamos tus datos fiscales al momento de confirmar el pedido.</div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            ¿Tienen catálogo digital con precios?
+            <span class="faq-ic">+</span>
+          </button>
+          <div class="faq-a">Sí, contamos con catálogo digital completo con todos los artículos y precios de mayoreo. Solicítalo por WhatsApp y te lo enviamos de inmediato.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONTACTO ═══════════════ -->
+  <section id="contacto" class="section section-navy">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="tag coral">Contacto</div>
+        <h2>Hablemos de tu negocio</h2>
+        <p class="lead">Estamos listos para atenderte. Te respondemos el mismo día.</p>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-info fade-in">
+          <h3>Nuestro canal principal es WhatsApp</h3>
+          <p>Ahí resolvemos dudas, enviamos el catálogo y atendemos cotizaciones en tiempo real. También puedes dejarnos un mensaje en el formulario.</p>
+          <div style="margin-bottom:28px;">
+            <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20hacer%20un%20pedido%20mayorista" target="_blank" class="btn btn-wa">📱 Abrir WhatsApp</a>
+          </div>
+          <div class="channels">
+            <a href="https://wa.me/529981890854" target="_blank" class="channel">
+              <div class="ch-icon ch-wa">📱</div>
+              <div><span class="ch-label">WhatsApp</span><span class="ch-val">529981890854</span></div>
+            </a>
+            <a href="https://instagram.com/coralturquesa_souvenirs" target="_blank" class="channel">
+              <div class="ch-icon ch-ig">📸</div>
+              <div><span class="ch-label">Instagram</span><span class="ch-val">@coralturquesa_souvenirs</span></div>
+            </a>
+            <a href="mailto:[TU_EMAIL]" class="channel">
+              <div class="ch-icon ch-em">✉️</div>
+              <div><span class="ch-label">Email</span><span class="ch-val">[TU_EMAIL]</span></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form fade-in">
+          <h3>Envíanos un mensaje</h3>
+          <form onsubmit="handleForm(event)">
+            <div class="fg">
+              <label>Nombre</label>
+              <input type="text" name="nombre" placeholder="Tu nombre completo" required>
+            </div>
+            <div class="fg">
+              <label>Empresa / Negocio</label>
+              <input type="text" name="empresa" placeholder="Nombre de tu negocio">
+            </div>
+            <div class="fg">
+              <label>WhatsApp</label>
+              <input type="tel" name="tel" placeholder="+52 000 000 0000" required>
+            </div>
+            <div class="fg">
+              <label>Me interesa</label>
+              <select name="interes">
+                <option value="">Selecciona una opción</option>
+                <option>Catálogo completo con precios</option>
+                <option>Cotización de artículos específicos</option>
+                <option>Personalización de mercancía</option>
+                <option>Pedido corporativo</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Mensaje</label>
+              <textarea name="mensaje" placeholder="Cuéntanos sobre tu negocio y qué necesitas..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">Enviar Mensaje por WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>🐚 Coral Turquesa Souvenirs</h3>
+          <p>Mayoristas de souvenirs del Caribe Mexicano. Más de 200 artículos únicos, personalización disponible y envíos a toda la República.</p>
+          <a href="https://instagram.com/coralturquesa_souvenirs" target="_blank" class="ig-link">📸 @coralturquesa_souvenirs</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="#personalizacion">Personalización</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#faq">Preguntas Frecuentes</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#" onclick="openModal('privacidad');return false;">Aviso de Privacidad</a></li>
+            <li><a href="#" onclick="openModal('terminos');return false;">Términos y Condiciones</a></li>
+          </ul>
+          <br>
+          <h4>Redes</h4>
+          <ul>
+            <li><a href="https://instagram.com/coralturquesa_souvenirs" target="_blank">Instagram</a></li>
+            <li><a href="https://wa.me/529981890854" target="_blank">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Coral Turquesa Souvenirs. Todos los derechos reservados.</p>
+        <p>Caribe Mexicano, México</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════ MODAL: LEGAL HUB ═══════════════ -->
+  <div class="modal-overlay" id="modal-legal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('legal')">✕</button>
+      <h2>Información Legal</h2>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:24px;">Coral Turquesa Souvenirs opera de conformidad con la legislación mexicana vigente.</p>
+      <div class="legal-links">
+        <button class="legal-link-card" onclick="closeModal('legal');openModal('privacidad')">
+          <span>🔒</span>
+          <div><h4>Aviso de Privacidad</h4><p>Cómo tratamos y protegemos tus datos personales conforme a la LFPDPPP.</p></div>
+        </button>
+        <button class="legal-link-card" onclick="closeModal('legal');openModal('terminos')">
+          <span>📄</span>
+          <div><h4>Términos y Condiciones</h4><p>Condiciones de compra, envíos, devoluciones y uso de nuestros servicios.</p></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MODAL: AVISO DE PRIVACIDAD ═══════════════ -->
+  <div class="modal-overlay" id="modal-privacidad">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('privacidad')">✕</button>
+      <h2>Aviso de Privacidad</h2>
+      <p><strong>Última actualización:</strong> Junio 2025</p>
+
+      <h3>Responsable del tratamiento</h3>
+      <p>Coral Turquesa Souvenirs, con domicilio en el Caribe Mexicano, Estado de Quintana Roo, es responsable del tratamiento de sus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y su Reglamento.</p>
+
+      <h3>Datos personales recabados</h3>
+      <p>Recabamos: nombre, empresa o negocio, número telefónico/WhatsApp y correo electrónico. No recabamos datos personales sensibles.</p>
+
+      <h3>Finalidades del tratamiento</h3>
+      <p>Sus datos se utilizan para: (i) atender solicitudes de información o cotización; (ii) enviar el catálogo de productos; (iii) procesar y dar seguimiento a pedidos; (iv) emitir facturas cuando sea solicitado.</p>
+
+      <h3>Transferencia de datos</h3>
+      <p>No compartimos sus datos con terceros sin su consentimiento, salvo cuando sea requerido por ley o para la prestación del servicio de envío del pedido (paqueterías).</p>
+
+      <h3>Derechos ARCO</h3>
+      <p>Puede ejercer sus derechos de Acceso, Rectificación, Cancelación u Oposición contactándonos por WhatsApp o al correo indicado en la sección de Contacto. Responderemos en un plazo máximo de 20 días hábiles.</p>
+
+      <h3>Cambios al aviso</h3>
+      <p>Nos reservamos el derecho de actualizar este aviso. Las modificaciones se publicarán en esta misma página web.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MODAL: TÉRMINOS Y CONDICIONES ═══════════════ -->
+  <div class="modal-overlay" id="modal-terminos">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('terminos')">✕</button>
+      <h2>Términos y Condiciones</h2>
+      <p><strong>Última actualización:</strong> Junio 2025</p>
+
+      <h3>1. Aceptación</h3>
+      <p>Al realizar un pedido o utilizar los servicios de Coral Turquesa Souvenirs, usted acepta los presentes Términos y Condiciones en su totalidad.</p>
+
+      <h3>2. Pedidos y confirmación</h3>
+      <p>Todo pedido se confirma mediante comunicación expresa por WhatsApp o correo electrónico. El pedido queda firme una vez realizado el pago o anticipo acordado entre las partes.</p>
+
+      <h3>3. Precios y pagos</h3>
+      <p>Los precios son en pesos mexicanos (MXN). Los precios de mayoreo están sujetos a disponibilidad y pueden modificarse. El cliente recibirá la cotización vigente al momento de su solicitud.</p>
+
+      <h3>4. Envíos</h3>
+      <p>Realizamos envíos a toda la República Mexicana a través de paqueterías certificadas. El costo de envío corre por cuenta del cliente salvo acuerdo distinto. El tiempo de entrega es estimado y puede variar por causas externas.</p>
+
+      <h3>5. Personalización</h3>
+      <p>Los pedidos con personalización no admiten cancelación una vez iniciada la producción. El cliente es responsable de verificar y aprobar el diseño antes de autorizar la producción.</p>
+
+      <h3>6. Devoluciones</h3>
+      <p>Aceptamos devoluciones únicamente por defectos de fabricación comprobables o error en el pedido, dentro de los 5 días hábiles posteriores a la recepción. No se aceptan devoluciones de artículos personalizados salvo defecto comprobable.</p>
+
+      <h3>7. Ley aplicable y jurisdicción</h3>
+      <p>Estos Términos se rigen por las leyes vigentes en los Estados Unidos Mexicanos. Para cualquier controversia, las partes se someten a la jurisdicción de los tribunales competentes del Estado de Quintana Roo, renunciando a cualquier otro fuero.</p>
+    </div>
+  </div>
+
+  <!-- WhatsApp FAB -->
+  <a href="https://wa.me/529981890854?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20me%20interesa%20hacer%20un%20pedido" target="_blank" class="wa-fab" title="Cotizar por WhatsApp">📱</a>
+
+  <!-- ═══════════════ JS ═══════════════ -->
+  <script>
+    // ── Mobile nav
+    const toggle = document.getElementById('navToggle');
+    const mobileNav = document.getElementById('navMobile');
+    toggle.addEventListener('click', () => mobileNav.classList.toggle('open'));
+    document.addEventListener('click', e => {
+      if (!toggle.contains(e.target) && !mobileNav.contains(e.target))
+        mobileNav.classList.remove('open');
+    });
+    function closeNav() { mobileNav.classList.remove('open'); }
+
+    // ── Active nav highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navAs = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 90) cur = s.id; });
+      navAs.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+      });
+    }, { passive: true });
+
+    // ── Fade-in on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en, i) => {
+        if (en.isIntersecting) {
+          setTimeout(() => en.target.classList.add('visible'), i * 70);
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+    // ── FAQ accordion
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // ── Modals
+    function openModal(name) {
+      document.getElementById('modal-' + name).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(name) {
+      document.getElementById('modal-' + name).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.modal-overlay').forEach(o => {
+      o.addEventListener('click', e => {
+        if (e.target === o) { o.classList.remove('open'); document.body.style.overflow = ''; }
+      });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay').forEach(o => o.classList.remove('open'));
+        document.body.style.overflow = '';
+      }
+    });
+
+    // ── Contact form → WhatsApp
+    function handleForm(e) {
+      e.preventDefault();
+      const f = e.target;
+      const nombre  = f.nombre.value;
+      const empresa = f.empresa.value;
+      const interes = f.interes.value;
+      const mensaje = f.mensaje.value;
+      const text = encodeURIComponent(
+        `Hola, soy ${nombre}${empresa ? ' de ' + empresa : ''}.\n` +
+        `Me interesa: ${interes || 'información general'}.\n\n${mensaje}`
+      );
+      window.open(`https://wa.me/529981890854?text=${text}`, '_blank');
+    }
+  </script>
+</body>
+</html>

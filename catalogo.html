@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | Coral Turquesa Souvenirs</title>
+  <meta name="description" content="Más de 200 artículos de souvenirs del Caribe al mayoreo. Explora nuestro catálogo de accesorios, artesanías, bisutería, textiles y más.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --turquesa: #0BA5A5;
+      --turquesa-dark: #078585;
+      --turquesa-light: #E0F7F7;
+      --coral: #FF6B47;
+      --coral-dark: #E8512F;
+      --arena: #FDF6E8;
+      --navy: #1A3A4A;
+      --text: #1F3040;
+      --text-muted: #6B7C8D;
+      --white: #FFFFFF;
+      --border: #E2EEF0;
+      --shadow-sm: 0 2px 8px rgba(11,165,165,0.08);
+      --shadow: 0 4px 20px rgba(11,165,165,0.14);
+      --shadow-lg: 0 12px 40px rgba(26,58,74,0.14);
+      --radius: 14px;
+      --radius-lg: 24px;
+      --t: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: #F8FBFB; }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 11px 22px; border-radius: 50px;
+      font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; border: none; text-decoration: none;
+      transition: all var(--t); white-space: nowrap;
+    }
+    .btn-primary { background: var(--coral); color: var(--white); box-shadow: 0 4px 14px rgba(255,107,71,0.3); }
+    .btn-primary:hover { background: var(--coral-dark); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.55); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
+    .btn-outline { background: transparent; color: var(--turquesa); border: 2px solid var(--turquesa); }
+    .btn-outline:hover { background: var(--turquesa); color: var(--white); }
+    .btn-sm { padding: 8px 16px; font-size: 0.8rem; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(26,58,74,0.97);
+      backdrop-filter: blur(16px);
+      height: 68px; display: flex; align-items: center;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+    .nav-inner {
+      max-width: 1200px; width: 100%; margin: 0 auto;
+      padding: 0 5%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand { text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .nav-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--turquesa), var(--coral));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .nav-brand-name { color: var(--white); font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; display: block; }
+    .nav-brand-sub { color: rgba(255,255,255,0.5); font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.72); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      padding: 7px 11px; border-radius: 7px;
+      transition: all var(--t);
+    }
+    .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.1); }
+    .nav-links a.active { color: var(--white); background: rgba(11,165,165,0.25); }
+    .nav-links .cta-link a { background: var(--coral); color: var(--white); padding: 7px 14px; border-radius: 20px; }
+    .nav-links .cta-link a:hover { background: var(--coral-dark); }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; }
+    .nav-mobile {
+      display: none; position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: var(--navy); padding: 16px 5%;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3); z-index: 999;
+    }
+    .nav-mobile.open { display: block; }
+    .nav-mobile a { display: block; color: rgba(255,255,255,0.82); text-decoration: none; font-size: 0.95rem; font-weight: 500; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .nav-mobile a:last-child { border-bottom: none; }
+    .nav-mobile a:hover { color: var(--white); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: linear-gradient(150deg, #0D7377 0%, #1A3A4A 60%, #14213D 100%);
+      padding: 56px 0 80px;
+      position: relative; overflow: hidden;
+    }
+    .page-header-dots {
+      position: absolute; inset: 0; opacity: 0.05;
+      background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .page-header-content { position: relative; z-index: 2; }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; color: rgba(255,255,255,0.55);
+      margin-bottom: 16px;
+    }
+    .breadcrumb a { color: rgba(255,255,255,0.55); text-decoration: none; transition: color var(--t); }
+    .breadcrumb a:hover { color: rgba(255,255,255,0.85); }
+    .breadcrumb span { color: rgba(255,255,255,0.85); }
+    .page-header h1 { font-size: clamp(2rem,4vw,3rem); color: var(--white); margin-bottom: 12px; }
+    .page-header p { font-size: 1.05rem; color: rgba(255,255,255,0.68); max-width: 540px; margin-bottom: 28px; }
+    .page-header-stats {
+      display: flex; gap: 32px; flex-wrap: wrap;
+    }
+    .ph-stat { display: flex; flex-direction: column; }
+    .ph-stat-n { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--white); }
+    .ph-stat-l { font-size: 0.72rem; color: rgba(255,255,255,0.48); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+    .ph-stat-div { width: 1px; background: rgba(255,255,255,0.16); align-self: stretch; }
+    .page-wave { position: absolute; bottom: -1px; left: 0; width: 100%; line-height: 0; }
+    .page-wave svg { width: 100%; height: 55px; }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 68px; z-index: 900;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .filter-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 5%;
+      display: flex; align-items: center; gap: 6px;
+      overflow-x: auto; scrollbar-width: none;
+      padding-top: 12px; padding-bottom: 12px;
+    }
+    .filter-inner::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 16px; border-radius: 50px;
+      font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; border: 1.5px solid var(--border);
+      background: var(--white); color: var(--text-muted);
+      white-space: nowrap; text-decoration: none;
+      transition: all var(--t);
+    }
+    .filter-chip:hover { border-color: var(--turquesa); color: var(--turquesa); }
+    .filter-chip.active { background: var(--turquesa); border-color: var(--turquesa); color: var(--white); }
+    .filter-chip .chip-icon { font-size: 14px; }
+
+    /* ── CATEGORY SECTION ── */
+    .catalog-section {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .catalog-section:last-of-type { border-bottom: none; }
+    .catalog-section:nth-child(even) { background: var(--arena); }
+
+    .cat-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 32px; flex-wrap: wrap; gap: 16px;
+    }
+    .cat-header-left { display: flex; align-items: center; gap: 16px; }
+    .cat-icon-lg {
+      width: 60px; height: 60px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; flex-shrink: 0;
+    }
+    .ci-1 { background: linear-gradient(135deg, #0BA5A5, #0D7377); }
+    .ci-2 { background: linear-gradient(135deg, #FF6B47, #C84B2F); }
+    .ci-3 { background: linear-gradient(135deg, #F6D365, #FDA085); }
+    .ci-4 { background: linear-gradient(135deg, #A8EDEA, #5BBABA); }
+    .ci-5 { background: linear-gradient(135deg, #667EEA, #764BA2); }
+    .ci-6 { background: linear-gradient(135deg, #2DD4BF, #0D7377); }
+    .ci-7 { background: linear-gradient(135deg, #FFA17F, #FF6B47); }
+    .ci-8 { background: linear-gradient(135deg, #89F7FE, #2DB4C8); }
+
+    .cat-header-text h2 { font-size: 1.7rem; color: var(--navy); margin-bottom: 4px; }
+    .cat-header-text p { font-size: 0.88rem; color: var(--text-muted); }
+    .cat-count {
+      display: inline-block;
+      background: var(--turquesa-light); color: var(--turquesa-dark);
+      font-size: 0.75rem; font-weight: 700; padding: 4px 12px;
+      border-radius: 50px; margin-left: 10px;
+    }
+
+    /* ── PRODUCT GRID ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--t), box-shadow var(--t);
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+    .product-img {
+      width: 100%; aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 42px;
+      position: relative;
+      background: var(--turquesa-light);
+      overflow: hidden;
+      /* Para agregar foto: reemplaza el contenido interno con <img src="foto.jpg" alt="..." style="width:100%;height:100%;object-fit:cover;"> */
+    }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .photo-soon {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(26,58,74,0.6);
+      color: rgba(255,255,255,0.9);
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; text-align: center;
+      padding: 5px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* Color de fondo por categoría */
+    .bg-c1 { background: linear-gradient(135deg, rgba(11,165,165,0.15), rgba(13,115,119,0.1)); }
+    .bg-c2 { background: linear-gradient(135deg, rgba(255,107,71,0.12), rgba(200,75,47,0.08)); }
+    .bg-c3 { background: linear-gradient(135deg, rgba(246,211,101,0.2), rgba(253,160,133,0.12)); }
+    .bg-c4 { background: linear-gradient(135deg, rgba(168,237,234,0.3), rgba(122,200,200,0.15)); }
+    .bg-c5 { background: linear-gradient(135deg, rgba(102,126,234,0.12), rgba(118,75,162,0.08)); }
+    .bg-c6 { background: linear-gradient(135deg, rgba(45,212,191,0.15), rgba(13,115,119,0.1)); }
+    .bg-c7 { background: linear-gradient(135deg, rgba(255,161,127,0.15), rgba(255,107,71,0.1)); }
+    .bg-c8 { background: linear-gradient(135deg, rgba(137,247,254,0.2), rgba(45,180,200,0.12)); }
+
+    .product-info { padding: 12px 14px; }
+    .product-ref { font-size: 0.68rem; color: var(--turquesa-dark); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px; }
+    .product-name { font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; display: block; }
+    .product-actions { display: flex; gap: 6px; }
+
+    .see-more-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; margin-top: 28px; padding-top: 28px;
+      border-top: 1px dashed var(--border);
+    }
+    .see-more-text { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* ── CTA BOTTOM ── */
+    .catalog-cta-section {
+      background: var(--navy);
+      padding: 72px 0;
+      text-align: center;
+    }
+    .catalog-cta-section h2 { color: var(--white); margin-bottom: 14px; }
+    .catalog-cta-section p { color: rgba(255,255,255,0.65); font-size: 1rem; margin-bottom: 32px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-wa { background: #25D366; color: var(--white); box-shadow: 0 4px 14px rgba(37,211,102,0.35); }
+    .btn-wa:hover { background: #1DB954; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer { background: #0D1F2D; color: rgba(255,255,255,0.55); padding: 44px 0 20px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 44px; margin-bottom: 36px; }
+    .footer-brand h3 { font-size: 1.2rem; color: var(--white); margin-bottom: 8px; }
+    .footer-brand p { font-size: 0.84rem; line-height: 1.7; max-width: 280px; }
+    .ig-link { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.72); text-decoration: none; font-size: 0.84rem; margin-top: 12px; background: rgba(255,255,255,0.06); padding: 7px 13px; border-radius: 8px; transition: background var(--t), color var(--t); }
+    .ig-link:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+    .footer-col h4 { font-family: 'Inter', sans-serif; font-size: 0.73rem; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.84rem; transition: color var(--t); }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .footer-bottom p { font-size: 0.77rem; }
+
+    /* ── MODALES ── */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 2000; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--white); border-radius: var(--radius-lg); padding: 36px; max-width: 640px; width: 100%; max-height: 85vh; overflow-y: auto; position: relative; }
+    .modal-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; background: var(--border); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--text-muted); transition: background var(--t); }
+    .modal-close:hover { background: #ddd; }
+    .modal h2 { font-size: 1.6rem; margin-bottom: 20px; color: var(--navy); }
+    .modal h3 { font-size: 0.95rem; color: var(--navy); margin: 20px 0 7px; }
+    .modal p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 8px; }
+    .legal-links { display: flex; flex-direction: column; gap: 10px; }
+    .legal-link-card { display: flex; align-items: center; gap: 13px; padding: 15px 18px; background: var(--arena); border-radius: var(--radius); cursor: pointer; border: none; text-align: left; width: 100%; transition: background var(--t); }
+    .legal-link-card:hover { background: var(--turquesa-light); }
+    .legal-link-card span { font-size: 22px; }
+    .legal-link-card h4 { font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--navy); }
+    .legal-link-card p { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0; }
+
+    /* ── FAB ── */
+    .wa-fab { position: fixed; bottom: 26px; right: 26px; width: 56px; height: 56px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 18px rgba(37,211,102,0.5); z-index: 500; text-decoration: none; transition: transform var(--t); animation: wa-pulse 3s ease infinite; }
+    .wa-fab:hover { transform: scale(1.1); }
+    @keyframes wa-pulse { 0%,100% { box-shadow: 0 4px 18px rgba(37,211,102,0.5); } 50% { box-shadow: 0 4px 28px rgba(37,211,102,0.75); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .ph-stat-div { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { justify-content: center; text-align: center; }
+      .cat-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 560px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .cta-btns { flex-direction: column; align-items: center; }
+      .btn { justify-content: center; width: 100%; max-width: 300px; }
+      .page-header-stats { gap: 20px; }
+    }
+
+    /* ══ COTIZADOR ══ */
+    .btn-add { background: var(--turquesa); color: var(--white); box-shadow: 0 3px 10px rgba(11,165,165,0.3); }
+    .btn-add:hover { background: var(--turquesa-dark); transform: translateY(-2px); }
+    .btn-add.added { background: #16A34A; box-shadow: 0 3px 10px rgba(22,163,74,0.3); }
+
+    @keyframes added-pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+    .btn-add.pop { animation: added-pop 0.28s ease; }
+
+    /* Floating quote button */
+    .quote-fab {
+      position: fixed; bottom: 26px; left: 26px;
+      background: var(--navy);
+      color: var(--white);
+      border: none; cursor: pointer;
+      display: none;
+      align-items: center; gap: 10px;
+      padding: 13px 20px;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem; font-weight: 700;
+      box-shadow: 0 4px 22px rgba(26,58,74,0.4);
+      z-index: 500;
+      transition: all var(--t);
+    }
+    .quote-fab:hover { background: #243D50; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,58,74,0.5); }
+    .quote-badge {
+      background: var(--coral); color: var(--white);
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 800;
+    }
+
+    /* Drawer overlay */
+    .drawer-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.48);
+      z-index: 1500; backdrop-filter: blur(3px);
+    }
+    .drawer-overlay.open { display: block; }
+
+    /* Drawer panel */
+    .drawer {
+      position: fixed; top: 0; right: -440px; bottom: 0;
+      width: 420px; max-width: 100vw;
+      background: var(--white);
+      z-index: 1600;
+      display: flex; flex-direction: column;
+      box-shadow: -6px 0 40px rgba(0,0,0,0.18);
+      transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .drawer.open { right: 0; }
+
+    .drawer-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--navy);
+    }
+    .drawer-header h3 { font-size: 1rem; color: var(--white); font-family: 'Inter', sans-serif; font-weight: 700; }
+    .drawer-close {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; color: var(--white);
+      transition: background var(--t);
+    }
+    .drawer-close:hover { background: rgba(255,255,255,0.25); }
+
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+
+    .quote-empty {
+      text-align: center; padding: 52px 20px;
+      color: var(--text-muted); font-size: 0.88rem; line-height: 1.8;
+    }
+    .quote-empty-icon { font-size: 52px; display: block; margin-bottom: 14px; }
+
+    .quote-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .quote-item:last-child { border-bottom: none; }
+    .qi-info { flex: 1; min-width: 0; }
+    .qi-ref { font-size: 0.65rem; color: var(--turquesa-dark); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: block; }
+    .qi-name { font-size: 0.85rem; font-weight: 600; color: var(--navy); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .qi-controls { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .qi-btn {
+      width: 26px; height: 26px; border-radius: 6px;
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; transition: background var(--t);
+    }
+    .qi-qty-btn { background: var(--turquesa-light); color: var(--turquesa-dark); }
+    .qi-qty-btn:hover { background: var(--turquesa); color: var(--white); }
+    .qi-qty { min-width: 26px; text-align: center; font-size: 0.88rem; font-weight: 700; color: var(--navy); }
+    .qi-del { background: #FEE2E2; color: #EF4444; }
+    .qi-del:hover { background: #EF4444; color: var(--white); }
+
+    .drawer-footer {
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 9px;
+      background: var(--arena);
+    }
+    .drawer-summary {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .drawer-summary-label { font-size: 0.8rem; color: var(--text-muted); }
+    .drawer-summary-val { font-size: 0.95rem; font-weight: 700; color: var(--navy); }
+    .btn-send {
+      width: 100%; justify-content: center;
+      padding: 13px; font-size: 0.92rem;
+      background: #25D366; color: var(--white);
+      box-shadow: 0 4px 14px rgba(37,211,102,0.3);
+    }
+    .btn-send:hover { background: #1DB954; transform: translateY(-2px); }
+    .btn-clear-list {
+      width: 100%; justify-content: center;
+      background: transparent; color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-size: 0.8rem; padding: 8px;
+    }
+    .btn-clear-list:hover { background: #FEE2E2; color: #EF4444; border-color: #FCA5A5; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo">🐚</div>
+        <div>
+          <span class="nav-brand-name">Coral Turquesa</span>
+          <span class="nav-brand-sub">Souvenirs Mayoreo</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="catalogo.html" class="active">Catálogo</a></li>
+        <li><a href="index.html#personalizacion">Personalización</a></li>
+        <li><a href="index.html#nosotros">Nosotros</a></li>
+        <li><a href="index.html#faq">Preguntas Frecuentes</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+        <li><a href="#" onclick="openModal('legal');return false;">Legal</a></li>
+        <li class="cta-link"><a href="https://wa.me/529981890854" target="_blank">Cotizar</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html"              onclick="closeNav()">Inicio</a>
+    <a href="catalogo.html"           onclick="closeNav()">Catálogo</a>
+    <a href="index.html#personalizacion" onclick="closeNav()">Personalización</a>
+    <a href="index.html#nosotros"     onclick="closeNav()">Nosotros</a>
+    <a href="index.html#faq"          onclick="closeNav()">Preguntas Frecuentes</a>
+    <a href="index.html#contacto"     onclick="closeNav()">Contacto</a>
+    <a href="#"                       onclick="closeNav();openModal('legal');return false;">Legal</a>
+    <a href="https://wa.me/529981890854" target="_blank" style="color:#4ADE80;font-weight:700;margin-top:6px;">📱 Cotizar por WhatsApp</a>
+  </div>
+
+  <!-- ═══ PAGE HEADER ═══ -->
+  <header class="page-header">
+    <div class="page-header-dots"></div>
+    <div class="container page-header-content">
+      <div class="breadcrumb">
+        <a href="index.html">Inicio</a>
+        <span>›</span>
+        <span>Catálogo</span>
+      </div>
+      <h1>Nuestro Catálogo</h1>
+      <p>Más de 200 artículos únicos del Caribe Mexicano disponibles al mayoreo. Explora las categorías y solicita tu cotización.</p>
+      <div class="page-header-stats">
+        <div class="ph-stat"><span class="ph-stat-n">+200</span><span class="ph-stat-l">Artículos disponibles</span></div>
+        <div class="ph-stat-div"></div>
+        <div class="ph-stat"><span class="ph-stat-n">8</span><span class="ph-stat-l">Categorías</span></div>
+        <div class="ph-stat-div"></div>
+        <div class="ph-stat"><span class="ph-stat-n">100%</span><span class="ph-stat-l">Caribe auténtico</span></div>
+      </div>
+    </div>
+    <div class="page-wave">
+      <svg viewBox="0 0 1200 55" preserveAspectRatio="none" fill="#F8FBFB">
+        <path d="M0,30 C300,55 600,5 900,30 C1050,42 1150,18 1200,30 L1200,55 L0,55 Z"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ═══ FILTER BAR ═══ -->
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <a href="#todos" class="filter-chip active" onclick="filterAll(this)">
+        <span class="chip-icon">🏝️</span> Todos
+      </a>
+      <a href="#playa" class="filter-chip" onclick="filterCat(this,'playa')">
+        <span class="chip-icon">🐚</span> Accesorios de Playa
+      </a>
+      <a href="#joyeria" class="filter-chip" onclick="filterCat(this,'joyeria')">
+        <span class="chip-icon">💎</span> Joyería y Bisutería
+      </a>
+      <a href="#artesanias" class="filter-chip" onclick="filterCat(this,'artesanias')">
+        <span class="chip-icon">🎨</span> Artesanías
+      </a>
+      <a href="#textiles" class="filter-chip" onclick="filterCat(this,'textiles')">
+        <span class="chip-icon">👕</span> Textiles y Ropa
+      </a>
+      <a href="#hogar" class="filter-chip" onclick="filterCat(this,'hogar')">
+        <span class="chip-icon">🏡</span> Artículos de Hogar
+      </a>
+      <a href="#coleccionables" class="filter-chip" onclick="filterCat(this,'coleccionables')">
+        <span class="chip-icon">🗿</span> Coleccionables
+      </a>
+      <a href="#viaje" class="filter-chip" onclick="filterCat(this,'viaje')">
+        <span class="chip-icon">🎒</span> Accesorios de Viaje
+      </a>
+      <a href="#sets" class="filter-chip" onclick="filterCat(this,'sets')">
+        <span class="chip-icon">🎁</span> Sets y Kits
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CATEGORÍAS DEL CATÁLOGO
+       Para agregar fotos reales a cada tarjeta:
+       Reemplaza el <div class="product-img ..."> por
+       <div class="product-img ...">
+         <img src="assets/foto-nombre.jpg" alt="nombre del artículo">
+       </div>
+  ════════════════════════════════════════════ -->
+
+  <!-- ── CATEGORÍA 1: ACCESORIOS DE PLAYA ── -->
+  <section class="catalog-section" id="playa" data-cat="playa">
+    <div class="container">
+      <div class="cat-header">
+        <div class="cat-header-left">
+          <div class="cat-icon-lg ci-1">🐚</div>
+          <div class="cat-header-text">
+            <h2>Accesorios de Playa <span class="cat-count">+30 artículos</span></h2>
+            <p>Bolsas, abanicos, pulseras y artículos de playa con esencia caribeña</p>
+          </div>
+        </div>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20cotizar%20artículos%20de%20Accesorios%20de%20Playa" target="_blank" class="btn btn-outline btn-sm">Cotizar esta categoría</a>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img bg-c1">🐚<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info">
+            <span class="product-ref">CT-001</span>
+            <span class="product-name">Bolsa de playa tejida</span>
+            <div class="product-actions">
+              <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20el%20artículo%20CT-001" target="_blank" class="btn btn-primary btn-sm">Cotizar</a>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c1">🌊<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info">
+            <span class="product-ref">CT-002</span>
+            <span class="product-name">Abanico artesanal caribeño</span>
+            <div class="product-actions">
+              <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20el%20artículo%20CT-002" target="_blank" class="btn btn-primary btn-sm">Cotizar</a>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c1">🔱<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info">
+            <span class="product-ref">CT-003</span>
+            <span class="product-name">Pulsera de concha y hilo</span>
+            <div class="product-actions">
+              <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20el%20artículo%20CT-003" target="_blank" class="btn btn-primary btn-sm">Cotizar</a>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c1">🌴<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info">
+            <span class="product-ref">CT-004</span>
+            <span class="product-name">Sombrero de palma tejido</span>
+            <div class="product-actions">
+              <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20el%20artículo%20CT-004" target="_blank" class="btn btn-primary btn-sm">Cotizar</a>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c1">🐠<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info">
+            <span class="product-ref">CT-005</span>
+            <span class="product-name">Llavero de tortuga marina</span>
+            <div class="product-actions">
+              <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20el%20artículo%20CT-005" target="_blank" class="btn btn-primary btn-sm">Cotizar</a>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c1">🏖️<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info">
+            <span class="product-ref">CT-006</span>
+            <span class="product-name">Porta-chanclas decorativo</span>
+            <div class="product-actions">
+              <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20el%20artículo%20CT-006" target="_blank" class="btn btn-primary btn-sm">Cotizar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="see-more-row">
+        <span class="see-more-text">Esta categoría tiene más de 30 artículos disponibles</span>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20quiero%20ver%20todos%20los%20artículos%20de%20Accesorios%20de%20Playa" target="_blank" class="btn btn-primary btn-sm">Ver todos los artículos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORÍA 2: JOYERÍA Y BISUTERÍA ── -->
+  <section class="catalog-section" id="joyeria" data-cat="joyeria">
+    <div class="container">
+      <div class="cat-header">
+        <div class="cat-header-left">
+          <div class="cat-icon-lg ci-2">💎</div>
+          <div class="cat-header-text">
+            <h2>Joyería y Bisutería <span class="cat-count">+25 artículos</span></h2>
+            <p>Aretes, collares, anillos y brazaletes con motivos del Caribe</p>
+          </div>
+        </div>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20cotizar%20artículos%20de%20Joyería%20y%20Bisutería" target="_blank" class="btn btn-outline btn-sm">Cotizar esta categoría</a>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img bg-c2">💎<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-031</span><span class="product-name">Aretes de concha nácar</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-031" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c2">📿<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-032</span><span class="product-name">Collar de coral y turquesa</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-032" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c2">💍<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-033</span><span class="product-name">Anillo ajustable de concha</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-033" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c2">🌊<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-034</span><span class="product-name">Brazalete de olas tejido</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-034" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c2">🐚<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-035</span><span class="product-name">Pendientes de estrella de mar</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-035" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c2">✨<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-036</span><span class="product-name">Set de joyería caribeña</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-036" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+      </div>
+      <div class="see-more-row">
+        <span class="see-more-text">Esta categoría tiene más de 25 artículos disponibles</span>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20quiero%20ver%20todos%20los%20artículos%20de%20Joyería%20y%20Bisutería" target="_blank" class="btn btn-primary btn-sm">Ver todos los artículos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORÍA 3: ARTESANÍAS DEL CARIBE ── -->
+  <section class="catalog-section" id="artesanias" data-cat="artesanias">
+    <div class="container">
+      <div class="cat-header">
+        <div class="cat-header-left">
+          <div class="cat-icon-lg ci-3">🎨</div>
+          <div class="cat-header-text">
+            <h2>Artesanías del Caribe <span class="cat-count">+28 artículos</span></h2>
+            <p>Piezas decorativas y artísticas únicas hechas a mano</p>
+          </div>
+        </div>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20cotizar%20Artesanías%20del%20Caribe" target="_blank" class="btn btn-outline btn-sm">Cotizar esta categoría</a>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img bg-c3">🎨<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-061</span><span class="product-name">Figura de tortuga tallada</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-061" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c3">🏺<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-062</span><span class="product-name">Cerámica decorativa maya</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-062" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c3">🌺<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-063</span><span class="product-name">Cuadro de arena caribeña</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-063" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c3">🐠<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-064</span><span class="product-name">Móvil de peces de madera</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-064" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c3">🪘<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-065</span><span class="product-name">Vasija artesanal pintada</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-065" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c3">🌿<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-066</span><span class="product-name">Maceta de barro caribeño</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-066" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+      </div>
+      <div class="see-more-row">
+        <span class="see-more-text">Esta categoría tiene más de 28 artículos disponibles</span>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20quiero%20ver%20todos%20los%20artículos%20de%20Artesanías%20del%20Caribe" target="_blank" class="btn btn-primary btn-sm">Ver todos los artículos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORÍA 4: TEXTILES Y ROPA ── -->
+  <section class="catalog-section" id="textiles" data-cat="textiles">
+    <div class="container">
+      <div class="cat-header">
+        <div class="cat-header-left">
+          <div class="cat-icon-lg ci-4">👕</div>
+          <div class="cat-header-text">
+            <h2>Textiles y Ropa <span class="cat-count">+22 artículos</span></h2>
+            <p>Playeras, pareos, sombreros y accesorios de tela con motivos caribeños</p>
+          </div>
+        </div>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20cotizar%20Textiles%20y%20Ropa" target="_blank" class="btn btn-outline btn-sm">Cotizar esta categoría</a>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img bg-c4">👕<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-091</span><span class="product-name">Playera estampada Caribe</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-091" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c4">🧣<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-092</span><span class="product-name">Pareo de playa estampado</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-092" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c4">👒<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-093</span><span class="product-name">Sombrero de playa bordado</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-093" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c4">🌺<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-094</span><span class="product-name">Blusa tipo huipil caribeño</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-094" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c4">🎽<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-095</span><span class="product-name">Polo personalizable (mayoreo)</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-095" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c4">🧢<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-096</span><span class="product-name">Gorra bordada Caribe</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-096" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+      </div>
+      <div class="see-more-row">
+        <span class="see-more-text">Esta categoría tiene más de 22 artículos disponibles</span>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20quiero%20ver%20todos%20los%20artículos%20de%20Textiles%20y%20Ropa" target="_blank" class="btn btn-primary btn-sm">Ver todos los artículos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORÍA 5: ARTÍCULOS DE HOGAR ── -->
+  <section class="catalog-section" id="hogar" data-cat="hogar">
+    <div class="container">
+      <div class="cat-header">
+        <div class="cat-header-left">
+          <div class="cat-icon-lg ci-5">🏡</div>
+          <div class="cat-header-text">
+            <h2>Artículos de Hogar <span class="cat-count">+20 artículos</span></h2>
+            <p>Decoración temática caribeña para el hogar y espacios comerciales</p>
+          </div>
+        </div>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20cotizar%20Artículos%20de%20Hogar" target="_blank" class="btn btn-outline btn-sm">Cotizar esta categoría</a>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img bg-c5">🕯️<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-121</span><span class="product-name">Vela aromática Caribe</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-121" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c5">🏺<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-122</span><span class="product-name">Jarrón decorativo de concha</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-122" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c5">🖼️<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-123</span><span class="product-name">Cuadro de paisaje caribeño</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-123" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c5">🍽️<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-124</span><span class="product-name">Set de manteles estampados</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-124" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c5">🌿<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-125</span><span class="product-name">Cojín decorativo marino</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-125" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c5">🪴<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-126</span><span class="product-name">Portavelas de coral</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-126" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+      </div>
+      <div class="see-more-row">
+        <span class="see-more-text">Esta categoría tiene más de 20 artículos disponibles</span>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20quiero%20ver%20todos%20los%20artículos%20de%20Artículos%20de%20Hogar" target="_blank" class="btn btn-primary btn-sm">Ver todos los artículos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORÍA 6: COLECCIONABLES ── -->
+  <section class="catalog-section" id="coleccionables" data-cat="coleccionables">
+    <div class="container">
+      <div class="cat-header">
+        <div class="cat-header-left">
+          <div class="cat-icon-lg ci-6">🗿</div>
+          <div class="cat-header-text">
+            <h2>Recuerdos Coleccionables <span class="cat-count">+35 artículos</span></h2>
+            <p>Imanes, figuras, llaveros y souvenirs icónicos del Caribe Mexicano</p>
+          </div>
+        </div>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20cotizar%20Recuerdos%20Coleccionables" target="_blank" class="btn btn-outline btn-sm">Cotizar esta categoría</a>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img bg-c6">🧲<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-151</span><span class="product-name">Imán Tulum / Cancún</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-151" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c6">🗿<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-152</span><span class="product-name">Figura de Chac-Mool miniatura</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-152" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c6">🐊<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-153</span><span class="product-name">Figura de cocodrilo tallado</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-153" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c6">🌊<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-154</span><span class="product-name">Imán de vidrio con vista al mar</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-154" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c6">🦜<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-155</span><span class="product-name">Figura de loro de madera</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-155" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c6">🎭<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-156</span><span class="product-name">Máscara decorativa maya</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-156" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+      </div>
+      <div class="see-more-row">
+        <span class="see-more-text">Esta categoría tiene más de 35 artículos disponibles</span>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20quiero%20ver%20todos%20los%20Recuerdos%20Coleccionables" target="_blank" class="btn btn-primary btn-sm">Ver todos los artículos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORÍA 7: ACCESORIOS DE VIAJE ── -->
+  <section class="catalog-section" id="viaje" data-cat="viaje">
+    <div class="container">
+      <div class="cat-header">
+        <div class="cat-header-left">
+          <div class="cat-icon-lg ci-7">🎒</div>
+          <div class="cat-header-text">
+            <h2>Accesorios de Viaje <span class="cat-count">+18 artículos</span></h2>
+            <p>Porta-documentos, etiquetas de equipaje, carteras y más para el viajero</p>
+          </div>
+        </div>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20cotizar%20Accesorios%20de%20Viaje" target="_blank" class="btn btn-outline btn-sm">Cotizar esta categoría</a>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img bg-c7">🎫<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-181</span><span class="product-name">Porta-documentos caribeño</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-181" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c7">🏷️<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-182</span><span class="product-name">Etiqueta de equipaje decorativa</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-182" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c7">👛<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-183</span><span class="product-name">Cartera de cuero tropical</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-183" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c7">🧳<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-184</span><span class="product-name">Cubre-maleta estampado</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-184" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c7">🔑<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-185</span><span class="product-name">Llavero de destino turístico</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-185" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c7">🎒<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-186</span><span class="product-name">Mochila de tela caribeña</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-186" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+      </div>
+      <div class="see-more-row">
+        <span class="see-more-text">Esta categoría tiene más de 18 artículos disponibles</span>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20quiero%20ver%20todos%20los%20Accesorios%20de%20Viaje" target="_blank" class="btn btn-primary btn-sm">Ver todos los artículos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORÍA 8: SETS Y KITS DE REGALO ── -->
+  <section class="catalog-section" id="sets" data-cat="sets">
+    <div class="container">
+      <div class="cat-header">
+        <div class="cat-header-left">
+          <div class="cat-icon-lg ci-8">🎁</div>
+          <div class="cat-header-text">
+            <h2>Sets y Kits de Regalo <span class="cat-count">+22 artículos</span></h2>
+            <p>Paquetes listos para retail o corporativo, ideales para regalo turístico</p>
+          </div>
+        </div>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20me%20interesa%20cotizar%20Sets%20y%20Kits%20de%20Regalo" target="_blank" class="btn btn-outline btn-sm">Cotizar esta categoría</a>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img bg-c8">🎁<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-201</span><span class="product-name">Kit bienvenida hotelera</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-201" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c8">🧴<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-202</span><span class="product-name">Set spa caribeño (3 piezas)</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-202" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c8">🎀<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-203</span><span class="product-name">Kit souvenir premium (5 piezas)</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-203" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c8">🌺<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-204</span><span class="product-name">Set de bisutería (par + collar)</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-204" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c8">🏖️<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-205</span><span class="product-name">Kit de playa (bolsa + pareo)</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-205" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img bg-c8">🎊<div class="photo-soon">Foto próximamente</div></div>
+          <div class="product-info"><span class="product-ref">CT-206</span><span class="product-name">Kit corporativo personalizable</span><div class="product-actions"><a href="https://wa.me/529981890854?text=CT-206" target="_blank" class="btn btn-primary btn-sm">Cotizar</a></div></div>
+        </div>
+      </div>
+      <div class="see-more-row">
+        <span class="see-more-text">Esta categoría tiene más de 22 artículos disponibles</span>
+        <a href="https://wa.me/529981890854?text=Hola%2C%20quiero%20ver%20todos%20los%20Sets%20y%20Kits%20de%20Regalo" target="_blank" class="btn btn-primary btn-sm">Ver todos los artículos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA FINAL ═══ -->
+  <section class="catalog-cta-section">
+    <div class="container">
+      <h2>¿Listo para hacer tu pedido?</h2>
+      <p>Contáctanos por WhatsApp y recibe tu cotización personalizada con precios de mayoreo para cualquier artículo del catálogo.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/529981890854?text=Hola%2C%20vi%20el%20catálogo%20y%20quiero%20hacer%20un%20pedido%20mayorista" target="_blank" class="btn btn-wa">📱 Cotizar por WhatsApp</a>
+        <a href="index.html#contacto" class="btn btn-ghost">Ir a Contacto</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>🐚 Coral Turquesa Souvenirs</h3>
+          <p>Mayoristas de souvenirs del Caribe Mexicano. Más de 200 artículos, personalización y envíos a toda la República.</p>
+          <a href="https://instagram.com/coralturquesa_souvenirs" target="_blank" class="ig-link">📸 @coralturquesa_souvenirs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="index.html#personalizacion">Personalización</a></li>
+            <li><a href="index.html#nosotros">Nosotros</a></li>
+            <li><a href="index.html#faq">Preguntas Frecuentes</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#" onclick="openModal('privacidad');return false;">Aviso de Privacidad</a></li>
+            <li><a href="#" onclick="openModal('terminos');return false;">Términos y Condiciones</a></li>
+          </ul>
+          <br>
+          <h4>Redes</h4>
+          <ul>
+            <li><a href="https://instagram.com/coralturquesa_souvenirs" target="_blank">Instagram</a></li>
+            <li><a href="https://wa.me/529981890854" target="_blank">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Coral Turquesa Souvenirs. Todos los derechos reservados.</p>
+        <p>Caribe Mexicano, México</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ MODALES ═══ -->
+  <div class="modal-overlay" id="modal-legal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('legal')">✕</button>
+      <h2>Información Legal</h2>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:22px;">Coral Turquesa Souvenirs opera conforme a la legislación mexicana vigente.</p>
+      <div class="legal-links">
+        <button class="legal-link-card" onclick="closeModal('legal');openModal('privacidad')">
+          <span>🔒</span><div><h4>Aviso de Privacidad</h4><p>Tratamiento de datos personales conforme a la LFPDPPP.</p></div>
+        </button>
+        <button class="legal-link-card" onclick="closeModal('legal');openModal('terminos')">
+          <span>📄</span><div><h4>Términos y Condiciones</h4><p>Condiciones de compra, envíos y devoluciones.</p></div>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal-privacidad">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('privacidad')">✕</button>
+      <h2>Aviso de Privacidad</h2>
+      <p><strong>Última actualización:</strong> Junio 2025</p>
+      <h3>Responsable del tratamiento</h3>
+      <p>Coral Turquesa Souvenirs, con domicilio en el Caribe Mexicano, Quintana Roo, es responsable del tratamiento de sus datos personales conforme a la LFPDPPP.</p>
+      <h3>Datos recabados</h3>
+      <p>Nombre, empresa, número telefónico/WhatsApp y correo electrónico. No recabamos datos sensibles.</p>
+      <h3>Finalidades</h3>
+      <p>Atención de solicitudes de cotización, envío del catálogo, procesamiento y seguimiento de pedidos, emisión de facturas.</p>
+      <h3>Derechos ARCO</h3>
+      <p>Puede ejercer sus derechos de Acceso, Rectificación, Cancelación u Oposición contactándonos por WhatsApp o correo electrónico. Responderemos en un máximo de 20 días hábiles.</p>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal-terminos">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('terminos')">✕</button>
+      <h2>Términos y Condiciones</h2>
+      <p><strong>Última actualización:</strong> Junio 2025</p>
+      <h3>1. Aceptación</h3>
+      <p>Al realizar un pedido acepta los presentes Términos y Condiciones en su totalidad.</p>
+      <h3>2. Pedidos</h3>
+      <p>Todo pedido se confirma por WhatsApp o correo. Queda firme al realizarse el pago o anticipo acordado.</p>
+      <h3>3. Precios</h3>
+      <p>En pesos mexicanos (MXN). Sujetos a disponibilidad. El cliente recibe la cotización vigente al momento de su solicitud.</p>
+      <h3>4. Envíos</h3>
+      <p>A los 32 estados de la República por paqueterías certificadas. El costo corre por cuenta del cliente salvo acuerdo distinto.</p>
+      <h3>5. Personalización</h3>
+      <p>Sin cancelación una vez iniciada la producción. El cliente debe aprobar el diseño antes de autorizar la producción.</p>
+      <h3>6. Devoluciones</h3>
+      <p>Solo por defectos de fabricación o error en el pedido, dentro de 5 días hábiles de recibido. No aplica en artículos personalizados.</p>
+      <h3>7. Jurisdicción</h3>
+      <p>Las partes se someten a los tribunales del Estado de Quintana Roo, México.</p>
+    </div>
+  </div>
+
+  <!-- Cotizador FAB -->
+  <button class="quote-fab" id="quoteFab" onclick="openDrawer()">
+    📋 Mi Cotización
+    <span class="quote-badge" id="quoteBadge">0</span>
+  </button>
+
+  <!-- Drawer overlay -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+  <!-- Drawer de cotización -->
+  <div class="drawer" id="quoteDrawer">
+    <div class="drawer-header">
+      <h3>📋 Mi Cotización</h3>
+      <button class="drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="quoteItems"></div>
+    <div class="drawer-footer">
+      <div class="drawer-summary">
+        <span class="drawer-summary-label">Artículos en cotización</span>
+        <span class="drawer-summary-val" id="quoteTotal">0 artículos</span>
+      </div>
+      <button class="btn btn-send" onclick="sendQuote()">📱 Enviar Cotización por WhatsApp</button>
+      <button class="btn btn-clear-list" onclick="clearQuote()">Vaciar lista</button>
+    </div>
+  </div>
+
+  <!-- WhatsApp FAB -->
+  <a href="https://wa.me/529981890854?text=Hola%2C%20vi%20el%20catálogo%20y%20me%20interesa%20hacer%20un%20pedido" target="_blank" class="wa-fab" title="Cotizar por WhatsApp">📱</a>
+
+  <!-- ═══ JS ═══ -->
+  <script>
+    // Mobile nav
+    const toggle = document.getElementById('navToggle');
+    const mobileNav = document.getElementById('navMobile');
+    toggle.addEventListener('click', () => mobileNav.classList.toggle('open'));
+    document.addEventListener('click', e => {
+      if (!toggle.contains(e.target) && !mobileNav.contains(e.target))
+        mobileNav.classList.remove('open');
+    });
+    function closeNav() { mobileNav.classList.remove('open'); }
+
+    // Filter chips — scroll to category section
+    function filterAll(chip) {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      document.querySelectorAll('.catalog-section').forEach(s => s.style.display = '');
+    }
+
+    function filterCat(chip, cat) {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const target = document.getElementById(cat);
+      if (target) {
+        const offset = 68 + 50; // nav height + filter bar height
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+
+    // Modals
+    function openModal(name) {
+      document.getElementById('modal-' + name).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(name) {
+      document.getElementById('modal-' + name).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.modal-overlay').forEach(o => {
+      o.addEventListener('click', e => {
+        if (e.target === o) { o.classList.remove('open'); document.body.style.overflow = ''; }
+      });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay').forEach(o => o.classList.remove('open'));
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Active filter chip on scroll
+    const catSections = document.querySelectorAll('.catalog-section[id]');
+    const chips = document.querySelectorAll('.filter-chip:not(:first-child)');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      catSections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 160) cur = s.id;
+      });
+      chips.forEach(c => {
+        c.classList.remove('active');
+        if (c.getAttribute('href') === '#' + cur) c.classList.add('active');
+      });
+      if (!cur) document.querySelector('.filter-chip').classList.add('active');
+    }, { passive: true });
+
+    // ══ COTIZADOR ════════════════════════════════════
+    let quote = JSON.parse(localStorage.getItem('ct_quote') || '[]');
+
+    // Convierte todos los botones "Cotizar" en botones "Agregar" al cargar
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.product-card').forEach(card => {
+        const ref  = card.querySelector('.product-ref').textContent.trim();
+        const name = card.querySelector('.product-name').textContent.trim();
+        const actions = card.querySelector('.product-actions');
+        const safeName = name.replace(/'/g, "\\'");
+        actions.innerHTML = `<button class="btn btn-add btn-sm" id="btn-${ref}" onclick="addToQuote('${ref}','${safeName}',this)">+ Agregar</button>`;
+      });
+      syncButtons();
+      updateBadge();
+    });
+
+    function addToQuote(ref, name, btn) {
+      const existing = quote.find(i => i.ref === ref);
+      if (existing) {
+        existing.qty++;
+      } else {
+        quote.push({ ref, name, qty: 1 });
+      }
+      saveQuote();
+      updateBadge();
+      // Feedback visual en el botón
+      btn.classList.add('pop');
+      btn.textContent = '✓ Agregado';
+      btn.classList.add('added');
+      setTimeout(() => {
+        btn.classList.remove('pop');
+        const item = quote.find(i => i.ref === ref);
+        btn.textContent = item ? `✓ En lista (${item.qty})` : '+ Agregar';
+      }, 900);
+    }
+
+    function removeFromQuote(ref) {
+      quote = quote.filter(i => i.ref !== ref);
+      saveQuote();
+      renderQuote();
+      updateBadge();
+      syncButtons();
+    }
+
+    function changeQty(ref, delta) {
+      const item = quote.find(i => i.ref === ref);
+      if (!item) return;
+      item.qty = Math.max(1, item.qty + delta);
+      saveQuote();
+      renderQuote();
+      updateBadge();
+      // Actualizar texto del botón correspondiente
+      const btn = document.getElementById('btn-' + ref);
+      if (btn) btn.textContent = `✓ En lista (${item.qty})`;
+    }
+
+    function clearQuote() {
+      if (!confirm('¿Vaciar toda la lista de cotización?')) return;
+      quote = [];
+      saveQuote();
+      renderQuote();
+      updateBadge();
+      syncButtons();
+    }
+
+    function saveQuote() {
+      localStorage.setItem('ct_quote', JSON.stringify(quote));
+    }
+
+    function updateBadge() {
+      const total = quote.reduce((sum, i) => sum + i.qty, 0);
+      const fab   = document.getElementById('quoteFab');
+      const badge = document.getElementById('quoteBadge');
+      const totalEl = document.getElementById('quoteTotal');
+      badge.textContent = total;
+      fab.style.display = total > 0 ? 'flex' : 'none';
+      if (totalEl) totalEl.textContent = total + (total === 1 ? ' artículo' : ' artículos');
+    }
+
+    function syncButtons() {
+      // Resetea todos los botones
+      document.querySelectorAll('.btn-add').forEach(b => {
+        b.classList.remove('added');
+        b.textContent = '+ Agregar';
+      });
+      // Marca los que ya están en la lista
+      quote.forEach(item => {
+        const btn = document.getElementById('btn-' + item.ref);
+        if (btn) {
+          btn.classList.add('added');
+          btn.textContent = `✓ En lista (${item.qty})`;
+        }
+      });
+    }
+
+    function renderQuote() {
+      const container = document.getElementById('quoteItems');
+      if (quote.length === 0) {
+        container.innerHTML = `
+          <div class="quote-empty">
+            <span class="quote-empty-icon">📋</span>
+            Tu lista está vacía.<br>
+            Explora el catálogo y haz clic en <strong>"+ Agregar"</strong>.
+          </div>`;
+        return;
+      }
+      container.innerHTML = quote.map(item => `
+        <div class="quote-item">
+          <div class="qi-info">
+            <span class="qi-ref">${item.ref}</span>
+            <span class="qi-name">${item.name}</span>
+          </div>
+          <div class="qi-controls">
+            <button class="qi-btn qi-qty-btn" onclick="changeQty('${item.ref}',-1)">−</button>
+            <span class="qi-qty">${item.qty}</span>
+            <button class="qi-btn qi-qty-btn" onclick="changeQty('${item.ref}',1)">+</button>
+            <button class="qi-btn qi-del" onclick="removeFromQuote('${item.ref}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openDrawer() {
+      renderQuote();
+      document.getElementById('quoteDrawer').classList.add('open');
+      document.getElementById('drawerOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      document.getElementById('quoteDrawer').classList.remove('open');
+      document.getElementById('drawerOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function sendQuote() {
+      if (quote.length === 0) return;
+      const lines = quote.map(i =>
+        `• ${i.ref} — ${i.name} | Cantidad: ${i.qty} pza${i.qty > 1 ? 's' : ''}`
+      ).join('\n');
+      const msg = encodeURIComponent(
+        `Hola, quisiera cotizar los siguientes artículos de Coral Turquesa Souvenirs:\n\n${lines}\n\n¿Me pueden enviar precios de mayoreo y disponibilidad? Gracias.`
+      );
+      window.open(`https://wa.me/529981890854?text=${msg}`, '_blank');
+    }
+
+    // Cerrar drawer con Escape (sin cerrar modales)
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.getElementById('quoteDrawer').classList.contains('open')) {
+        closeDrawer();
+      }
+    });
+  </script>
+</body>
+</html>
